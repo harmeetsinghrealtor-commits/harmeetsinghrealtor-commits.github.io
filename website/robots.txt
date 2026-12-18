@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://harmeetsinghrealtor-commits.github.io/website/sitemap.xml
