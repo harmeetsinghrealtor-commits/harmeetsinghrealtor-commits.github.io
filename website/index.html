@@ -1289,6 +1289,9 @@ form{display:grid;gap:13px}
 .page[data-page="sell"] .est-head>div:first-child{min-width:max-content}
 .page[data-page="sell"] .est-head .eyebrow{white-space:nowrap}
 .page[data-page="sell"] .est-head .est-tabs{flex:1 1 auto;min-width:0}
+/* Sell estimator heading: always one line */
+.page[data-page="sell"] .est-head h2{white-space:nowrap!important;font-size:clamp(1.12rem,3.2vw,2rem)!important}
+.page[data-page="sell"] .est-head .est-tabs{min-width:0!important;width:clamp(148px,32vw,300px)}
 /* Contact: intentional small clear portrait inside details panel */
 .contact-portrait{float:right;width:96px;height:96px;margin:2px 0 12px 16px;border-radius:22px;
   object-fit:cover;object-position:50% 18%;border:2px solid rgba(232,169,78,.75);
