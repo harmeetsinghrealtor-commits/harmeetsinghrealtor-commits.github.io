@@ -42,7 +42,7 @@ input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;bac
 .rlab{font-size:14px;font-weight:700}
 .big{font-size:clamp(32px,5.5vw,42px);font-weight:900;line-height:1.08;font-variant-numeric:tabular-nums}
 .sub{font-size:13.5px;line-height:1.35}.sub b{color:#1a1206}
-.cta{display:block;text-align:center;background:#f5efe2;color:#1a1206;text-decoration:none;padding:8px;border-radius:999px;font-weight:900;font-size:15px}
+.ctarow{display:flex;gap:7px}.cta{flex:1;display:block;text-align:center;background:#f5efe2;color:#1a1206;text-decoration:none;padding:8px;border-radius:999px;font-weight:900;font-size:15px}
 h2{font-size:20px;margin:0 0 7px;line-height:1.15}
 .p2grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:7px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
@@ -64,12 +64,12 @@ nav{display:flex;gap:7px}
 .tabs button[aria-current=true]{background:#c9a45c;border-color:#c9a45c;color:#1a1206}
 .tabs button[aria-current=true] small{color:#1a1206}
 button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f4c87e;outline-offset:2px}
-@media(max-width:620px){main{padding:5px}.page{padding:8px}.typebox input{width:82px;font-size:14px}.seg button{font-size:14px}.p2grid{gap:8px}.grid{gap:5px}.arrow{width:38px}.name{font-size:25px}}
+@media(max-width:620px){main{padding:5px}.page{padding:8px}.typebox input{width:82px;font-size:14px}.seg button{font-size:14px}.p2grid{gap:8px}.grid{grid-template-columns:1fr;gap:4px}.grid input,.grid select{padding:4px 6px;font-size:13px}table{font-size:11.5px}td{padding:3px 1px}.checkbox{font-size:11.5px;padding:6px 8px}.foot{font-size:11px}.arrow{width:38px}.name{font-size:25px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebPage","name":"Alberta Closing-Cost Calculator","author":{"@type":"Person","name":"Harmeet Singh","jobTitle":"Licensed Associate","affiliation":{"@type":"Organization","name":"LPT Realty — Residential"}},"dateModified":"2026-12-25","inLanguage":"en-CA","about":["Alberta closing costs","Calgary new-build registration","GST on new homes in Alberta"]}
 </script></head><body><main>
-<header><div class="name">HARMEET SINGH</div><div class="who">Licensed Associate · LPT Realty — Residential · Calgary &amp; area</div><h1>Cash needed to close? Slide · tap · answer</h1></header>
+<header><a href="https://harmeetsinghrealtor-commits.github.io/website/" style="color:inherit;text-decoration:none" aria-label="Harmeet Singh home page"><div class="name">HARMEET SINGH</div></a><div class="who">Licensed Associate · LPT Realty — Residential · Calgary &amp; area</div><h1>Cash needed to close? Slide · tap · answer</h1></header>
 
 <section class="page active" aria-label="Page 1 calculator"><div class="block">
 <div class="lab"><span>1 · Home price</span><span class="hint">Slide the bar, or type it</span></div>
@@ -98,7 +98,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{ou
 <div class="rlab">Cash you need at closing · estimate</div>
 <div class="big" id="cash">—</div>
 <div class="sub" id="sub">—</div></div>
-<a class="cta" href="tel:+14036074157">Questions? Call or text Harmeet · 403-607-4157</a>
+<div class="ctarow"><a class="cta" href="tel:+14036074157">Call Harmeet · 403-607-4157</a><a class="cta" href="sms:+14036074157">Text Harmeet</a></div>
 </section>
 
 <section class="page" aria-label="Page 2 details">
@@ -160,13 +160,13 @@ function calc(){
  if(isNew&&gst&&gstIncl)rows.push(['GST already in price (not added)',0]);
  if(rebate)rows.push(['Possible first-time GST rebate',-rebate]);
  const closing=rows.slice(2).reduce((s,r)=>s+r[1],0);
- const cash=Math.max(0,down-val('deposit')+closing);
+ const rawCash=down-val('deposit')+closing; const cash=Math.max(0,rawCash);
  $('bigPrice').textContent=money(price);
  $('cash').textContent=money(cash);
  $('sub').innerHTML='Down payment <b>'+money(down)+'</b> + closing costs <b>'+money(closing)+'</b>'+(val('deposit')?' − deposit paid <b>'+money(val('deposit'))+'</b>':'')+'<br>Safe plan range for closing costs alone: '+money(price*0.015)+' – '+money(price*0.04);
- $('downNote').innerHTML='On a <b>'+money(price)+'</b> home, '+downPct+'% down is <b>'+money(down)+'</b>. '+(isNew?'New build: GST and registration matter — page 2 has the checklist.':'Resale: no GST on the price in most cases.');
+ $('downNote').innerHTML='On a <b>'+money(price)+'</b> home, '+downPct+'% down is <b>'+money(down)+'</b>. '+(downPct<5?' <b>Check:</b> minimum down payment depends on price and rules — confirm with a lender. ':'')+(isNew?'New build: GST and registration matter — page 2 has the checklist.':'Resale: no GST on the price in most cases.');
  $('rows').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+money(r[1])+'</td></tr>').join('')
-  +'<tr class="total"><td>Cash needed at closing</td><td>'+money(cash)+'</td></tr>';
+  +'<tr class="total"><td>Cash needed at closing'+(rawCash<0?' (deposit covers estimate)':'')+'</td><td>'+money(cash)+'</td></tr>';
  $('gstWrap').style.display=isNew?'block':'none';
  $('firstWrap').style.display=isNew?'block':'none';
  paintBar();
