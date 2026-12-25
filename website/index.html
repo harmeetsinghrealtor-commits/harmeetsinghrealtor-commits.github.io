@@ -139,8 +139,8 @@ header{position:fixed;inset:0 0 auto;z-index:50;pointer-events:none;
 .card p{color:var(--muted);font-size:.95rem}
 
 /* areas */
-.page-areas img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.32}
-.page-areas::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink2) 4%,rgba(18,18,22,.55) 55%,rgba(18,18,22,.82))}
+.page-areas img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%;opacity:.5}
+.page-areas::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--ink2) 4%,rgba(18,18,22,.42) 55%,rgba(18,18,22,.72))}
 .page-areas .page-inner{position:relative;z-index:2}
 .area-grid{display:grid;gap:14px;margin-top:36px}
 @media(min-width:700px){.area-grid{grid-template-columns:repeat(2,1fr)}}
@@ -625,11 +625,11 @@ form{display:grid;gap:13px}
 .page:not(.page-home):not(.page-areas)::before{
   content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
   background:var(--bg-img) 50% 60%/cover no-repeat;
-  opacity:.32;
+  opacity:.5;
 }
 .page:not(.page-home):not(.page-areas)::after{
   content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:linear-gradient(0deg,var(--ink2) 4%,rgba(18,18,22,.55) 55%,rgba(18,18,22,.82));
+  background:linear-gradient(0deg,var(--ink2) 4%,rgba(18,18,22,.42) 55%,rgba(18,18,22,.72));
 }
 .page:not(.page-home) .page-inner{position:relative;z-index:2}
 /* panels turn translucent so the scene shows through instead of
@@ -645,7 +645,7 @@ form{display:grid;gap:13px}
 }
 @media(max-width:700px){
   /* dense one-screen pages on a phone: keep the scene a touch fainter */
-  .page:not(.page-home):not(.page-areas)::before{opacity:.26}
+  .page:not(.page-home):not(.page-areas)::before{opacity:.42}
 }
 
 /* ---------- privacy & email-consent notice ---------- */
@@ -1214,7 +1214,7 @@ form{display:grid;gap:13px}
 <meta name="p:domain_verify" content="f21939be39f5990a9e2f78451766feed"/><meta name="google-site-verification" content="UBhfB5-iafN4GKOfLNbUmFRaQ7ZmBh1DitTZGna5PmU"/><link rel="alternate" type="text/plain" title="AI-readable site summary" href="https://harmeetsinghrealtor-commits.github.io/website/llms.txt"><link rel="alternate" type="text/plain" title="AI-readable full text" href="https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt"></head>
 <body>
 
-<div class="progress" id="progress" aria-hidden="true"><script>document.documentElement.style.setProperty("--bg-img","url("+document.getElementById("siteBgImg").src+")");</script></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
 <p class="sr-only" id="pageAnnouncer" aria-live="polite"></p>
 <header>
   <nav class="nav" aria-label="Main">
@@ -1938,5 +1938,5 @@ form{display:grid;gap:13px}
 </script>
 <div id="cookieConsent" hidden role="dialog" aria-label="Cookie consent" style="position:fixed;left:16px;right:16px;bottom:76px;z-index:9999;max-width:560px;margin:auto;background:#17130d;color:#f5efe2;border:1px solid #c9a45c;border-radius:14px;padding:16px;box-shadow:0 12px 40px rgba(0,0,0,.45);font:15px/1.5 system-ui,sans-serif"><strong>Cookies &amp; analytics</strong><p style="margin:8px 0">We use Microsoft Clarity only with your consent to understand clicks and scrolling and improve this site. Decline and it will not load.</p><button id="cookieAccept" type="button" style="background:#c9a45c;color:#17130d;border:0;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer">Accept</button> <button id="cookieDecline" type="button" style="background:transparent;color:#f5efe2;border:1px solid #c9a45c;border-radius:999px;padding:9px 18px;cursor:pointer">Decline</button></div>
 <script>(function(){var k="hs-cookie-consent",v=null;try{v=localStorage.getItem(k)}catch(e){}function loadClarity(){if(window.__clarityLoaded)return;window.__clarityLoaded=true;(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y)})(window,document,"clarity","script","zv56mkkqd8");}var b=document.getElementById("cookieConsent");if(v==="accepted"){loadClarity()}else if(v!=="declined"){b.hidden=false}document.getElementById("cookieAccept").onclick=function(){try{localStorage.setItem(k,"accepted")}catch(e){}b.hidden=true;loadClarity()};document.getElementById("cookieDecline").onclick=function(){try{localStorage.setItem(k,"declined")}catch(e){}b.hidden=true};})();</script>
-<noscript data-ai-readability="noscript"><section><h2>Harmeet Singh, LPT Realty Residential, Calgary</h2><p>Harmeet Singh is a Licensed Associate with LPT Realty (Residential) serving Calgary, Airdrie, Okotoks, Cochrane, and Chestermere, Alberta. Residential buying, selling, first-time buyer guidance, and new-build guidance in English, Punjabi, and Hindi. Call +1 403-607-4157.</p><p><a href="https://harmeetsinghrealtor-commits.github.io/website/">Home</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/buying-a-home-calgary/">Buying a Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/selling-a-home-calgary/">Selling a Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/first-home-calgary/">First Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/new-build-homes-calgary/">New-Build Homes in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/calgary-areas/">Calgary Areas</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/redstone/">Redstone, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/livingston/">Livingston, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/seton/">Seton, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/">Arbour Lake West, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/">Wildflower, Airdrie</a>.</p></section></noscript></body>
+<noscript data-ai-readability="noscript"><section><h2>Harmeet Singh, LPT Realty Residential, Calgary</h2><p>Harmeet Singh is a Licensed Associate with LPT Realty (Residential) serving Calgary, Airdrie, Okotoks, Cochrane, and Chestermere, Alberta. Residential buying, selling, first-time buyer guidance, and new-build guidance in English, Punjabi, and Hindi. Call +1 403-607-4157.</p><p><a href="https://harmeetsinghrealtor-commits.github.io/website/">Home</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/buying-a-home-calgary/">Buying a Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/selling-a-home-calgary/">Selling a Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/first-home-calgary/">First Home in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/new-build-homes-calgary/">New-Build Homes in Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/calgary-areas/">Calgary Areas</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/redstone/">Redstone, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/livingston/">Livingston, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/seton/">Seton, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/">Arbour Lake West, Calgary</a>. <a href="https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/">Wildflower, Airdrie</a>.</p></section></noscript><script>(function(){var i=document.getElementById("siteBgImg");if(i){document.documentElement.style.setProperty("--bg-img","url("+i.src+")");}})();</script></body>
 </html>
