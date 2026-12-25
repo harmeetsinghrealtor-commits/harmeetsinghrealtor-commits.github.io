@@ -1346,6 +1346,39 @@ form{display:grid;gap:13px}
   .brand-area{font-size:.54rem;letter-spacing:.12em;margin-top:2px}
 }
 </style>
+
+<style id="double-audit-fix-dec25">
+/* Same homepage background everywhere; fade accidental bg face where panels sit */
+.page[data-page="buy"]::after,.page[data-page="about"]::after,
+.page[data-page="sell"]::after,.page[data-page="contact"]::after{
+ background:linear-gradient(90deg,rgba(4,7,16,.78) 0%,rgba(4,7,16,.55) 42%,rgba(4,7,16,.82) 72%,rgba(4,7,16,.92) 100%),
+            linear-gradient(0deg,rgba(11,11,13,.9),transparent 42%)}
+.page[data-page="buy"] .photo,.page[data-page="buy"] .checks,
+.page[data-page="buy"] .lead{background:rgba(9,11,17,.88);border-radius:16px}
+.page[data-page="buy"] .lead,.page[data-page="buy"] .checks{padding:12px 16px}
+/* About: intentional photo clear, no clipping, no duplicate ghost */
+.page[data-page="about"] .about-photo{overflow:hidden;border-radius:22px;max-height:min(52vh,460px)}
+.page[data-page="about"] .about-photo img{width:100%;height:100%;max-height:min(52vh,460px);
+ object-fit:cover;object-position:50% 12%;display:block}
+.page[data-page="about"] .about-main,.page[data-page="about"] .about-extra{
+ background:rgba(9,11,17,.9);border-radius:16px;padding:14px 18px}
+/* Contact disclaimer never clipped */
+.page[data-page="contact"]{justify-content:flex-start;overflow-y:auto}
+.page[data-page="contact"] .page-inner{margin-top:auto;margin-bottom:auto;padding-bottom:8px}
+.page[data-page="contact"] .legal{margin:14px 0 6px;line-height:1.5;flex:none}
+/* Sell calculator: labels/values aligned, no odd gaps */
+.page[data-page="sell"] .est-field label{display:flex;justify-content:space-between;
+ align-items:baseline;gap:12px;white-space:nowrap}
+.page[data-page="sell"] .est-field .val{margin-left:auto;text-align:right}
+.page[data-page="sell"] .est-out .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline}
+.page[data-page="sell"] .est-out .row b{white-space:nowrap;text-align:right}
+.page[data-page="sell"] .note{line-height:1.45}
+@media(max-width:700px){
+ .page[data-page="about"] .about-photo,.page[data-page="about"] .about-photo img{max-height:30vh}
+ .page[data-page="contact"] .legal{font-size:.68rem;margin-bottom:10px}
+ .page[data-page="sell"] .est-field label{font-size:.82rem}
+}
+</style>
 </head>
 <body>
 
@@ -1415,7 +1448,7 @@ form{display:grid;gap:13px}
             <li><b>Real budget first</b><span class="ck-d"> — pre-approval, down payment, and closing costs together, not one at a time.</span></li>
             <li><b>Detached, semi, townhome or condo</b><span class="ck-d"> — compared on monthly cost, fees and fit, not just sticker price.</span></li>
             <li><b>New builds too</b><span class="ck-d"> — builder pricing, lot premiums and GST questions asked in writing before you sign.</span></li>
-            <li><b>Offer strategy</b><span class="ck-d"> — conditions, deposits and timelines explained in plain language before deadline day.</span></li>
+            <li><b>Offer strategy</b><span class="ck-d"> — conditions, deposits and timelines explained in plain language before the deadline.</span></li>
           </ul>
           <div class="cta-row"><button type="button" class="btn btn-amber" data-go="contact" data-intent="Buy a home">Book a conversation</button><a class="btn btn-ghost" href="https://wa.me/14036074157?text=Hi%20Harmeet%2C%20I%27m%20thinking%20about%20buying%20a%20home%20in%20the%20Calgary%20area." target="_blank" rel="noopener">WhatsApp</a></div>
         </div>
@@ -1447,23 +1480,23 @@ form{display:grid;gap:13px}
             </div></div>
             <div id="estBuyer" hidden>
             <div class="est-field"><label for="price">Home price <span class="val" id="priceVal">$600,000</span></label>
-            <input type="range" id="price" aria-label="Home price" min="250000" max="1500000" step="5000" value="600000"></div>
+            <input type="range" id="price" aria-label="Home price" min="300000" max="3000000" step="5000" value="600000"></div>
             <div class="est-field"><label for="down">Down payment <span class="val" id="downVal">10%</span></label>
             <input type="range" id="down" aria-label="Down payment percent" min="5" max="50" step="1" value="10"></div>
             <div class="est-out" aria-live="polite">
               <div class="row"><span>Down payment</span><b id="outDown">$60,000</b></div>
               <div class="row"><span>Mortgage amount</span><b id="outMort">$540,000</b></div>
-              <div class="row"><span>Minimum down (insured rules)</span><b id="outMin">$35,000</b></div>
-              <div class="row"><span>Cash to close, roughly (1.5–4%)</span><b id="outClose">$9,000–$24,000</b></div>
+              <div class="row"><span>Minimum down payment</span><b id="outMin">$35,000</b></div>
+              <div class="row"><span>Cash to close (1.5–4%)</span><b id="outClose">$9,000–$24,000</b></div>
             </div>
             <p class="note" id="downWarn" role="status" style="color:var(--amber2);font-weight:700;margin-top:10px"></p>
             <p class="note" id="buyerNote" style="margin-top:10px">Illustration only — not mortgage advice. Confirm with your lender or mortgage broker.</p>
             </div>
             <div id="estSeller">
               <div class="est-field"><label for="salePrice">Expected sale price <span class="val" id="saleVal">$650,000</span></label>
-              <input type="range" id="salePrice" aria-label="Expected sale price" min="250000" max="1500000" step="5000" value="650000"></div>
+              <input type="range" id="salePrice" aria-label="Expected sale price" min="300000" max="3000000" step="5000" value="650000"></div>
               <div class="est-field"><label for="owed">Mortgage still owed <span class="val" id="owedVal">$380,000</span></label>
-              <input type="range" id="owed" aria-label="Mortgage still owed" min="0" max="1200000" step="5000" value="380000"></div>
+              <input type="range" id="owed" aria-label="Mortgage still owed" min="0" max="3000000" step="5000" value="380000"></div>
               <div class="est-field"><label for="sellCosts">Selling costs <span class="val" id="costsVal">5%</span></label>
               <input type="range" id="sellCosts" aria-label="Selling costs percent" min="1" max="8" step="0.5" value="5"></div>
               <div class="est-out" aria-live="polite">
@@ -1487,7 +1520,7 @@ form{display:grid;gap:13px}
         <div class="cards">
           <div class="card"><span class="num">Costs</span><h3>Cost to close</h3><p>Legal fees, land title, adjustments, moving — cash beyond the down payment, estimated up front so closing day holds no shock.</p><p style="margin-top:12px"><a href="alberta-closing-costs-new-build-checklist/" style="color:#c9a45c;font-weight:700;text-decoration:underline;text-underline-offset:3px">Try the free Alberta Closing-Cost Calculator →</a></p></div>
           <div class="card"><span class="num">Programs</span><h3>FHSA &amp; incentives</h3><p>How the First Home Savings Account works, and when opening one matters. For your own tax situation, check the CRA or a qualified professional.</p></div>
-          <div class="card"><span class="num">New builds</span><h3>Builder homes</h3><p>Lot premiums, upgrades, GST and timelines vs. the show-home price. Talk to me before your first visit so we confirm its registration and compensation rules in writing.</p></div>
+          <div class="card"><span class="num">New builds</span><h3>Builder homes</h3><p>Lot premiums, upgrades, GST and timelines vs. the show-home price. Talk to me before your first visit so we confirm that builder's registration and compensation rules in writing.</p></div>
         </div>
         <div class="fh-actions" style="margin-top:30px;display:flex;flex-wrap:wrap;gap:12px">
           <button type="button" class="btn btn-amber" data-go="contact" data-intent="Buy my first home">Plan my first home</button>
@@ -1626,7 +1659,7 @@ form{display:grid;gap:13px}
             <p class="note" id="formNote">Email opens your email app; WhatsApp opens a chat with your answers filled in. Nothing is sent until you press send there.</p>
           </form>
         </div>
-        <p class="legal"><b>Harmeet Singh</b> · Licensed Associate, <b>LPT Realty</b> · Residential, Calgary &amp; surrounding areas. General information only — not legal, tax or mortgage advice. Not intended to solicit anyone under written agreement. <button type="button" class="inline-go" id="openPrivacy">Privacy &amp; email consent</button></p>
+        <p class="legal"><b>Harmeet Singh</b> · Licensed Associate, <b>LPT Realty</b> · Residential, Calgary &amp; surrounding areas. General information only — not legal, tax or mortgage advice. Not intended to solicit anyone already under a written agreement. <button type="button" class="inline-go" id="openPrivacy">Privacy &amp; email consent</button></p>
       </div>
     </section>
 
