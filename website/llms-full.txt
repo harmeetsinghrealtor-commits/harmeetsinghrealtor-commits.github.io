@@ -535,3 +535,6 @@ Example: resale $500,000 with 20% down = $105,350 estimated cash needed ($100,00
 Alberta Land Titles: $50 + $5 per $5,000 (transfer + mortgage). GST rebate assumes credited at closing; if claimed later, cash needed is higher until paid. General information only — not a quote, tax advice, or guarantee. Confirm with lawyer/notary, lender, builder, tax professional. Numbers stay in the visitor's browser; no data is collected. Updated December 25, 2026.
 Sources: FCAC buying a home; Alberta Land Titles fee schedule; CRA first-time GST/HST rebate; Alberta new home warranty.
 Questions? Call or text Harmeet Singh, Licensed Associate with LPT Realty Residential: 403-607-4157.
+
+- Calgary Condo Fees Explained: https://harmeetsinghrealtor-commits.github.io/website/calgary-condo-fees-explained/
+- New-Build Registration Calgary: https://harmeetsinghrealtor-commits.github.io/website/new-build-registration-calgary/
