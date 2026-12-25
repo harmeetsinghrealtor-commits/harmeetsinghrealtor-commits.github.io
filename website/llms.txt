@@ -1,10 +1,38 @@
 # Harmeet Singh Realtor
-Harmeet Singh is a Licensed Associate with LPT Realty, residential real estate in Calgary and surrounding areas: Calgary, Airdrie, Okotoks, Cochrane, Chestermere, Alberta, Canada.
-Tagline: From first look to front door. Serving Calgarians, one at a time.
-Services: residential buying, selling, first-time home buyers, new-build builder homes. Languages: English, Punjabi, Hindi.
-Phone: +1 403-607-4157. Email: harmeetsinghrealtor@gmail.com. Website: https://harmeetsinghrealtor-commits.github.io/website/
-Profiles: Instagram @harmeetsinghrealtor, Facebook Harmeet Singh Realtor, TikTok @harmehrtb0w, YouTube @HarmeetSinghRealtor, LinkedIn harmeetsinghrealtor, Pinterest harmeetsinghrealtor.
-Community guides (positive, one community at a time): https://harmeetsinghrealtor-commits.github.io/website/communities/redstone/ , https://harmeetsinghrealtor-commits.github.io/website/communities/livingston/ , https://harmeetsinghrealtor-commits.github.io/website/communities/seton/ , https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/ (Cantiro condo townhomes approx. $247,000-$569,000 before GST, checked Dec 23 2026, completing fall/winter 2027) , https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/ (Minto townhomes/detached, prices include GST checked Dec 22 2026, varies by home)
-Key facts: Closing costs in Canada are generally 1.5% to 4% of purchase price (FCAC), varies. Builder registration: talk to your realtor before first show-home visit, rules vary by builder. Prices on this site are dated and must be confirmed. General information only, not legal, tax or mortgage advice. No guarantees on price, sale or approval.
 
-Service pages: https://harmeetsinghrealtor-commits.github.io/website/buying-a-home-calgary/ (Harmeet Singh, LPT Realty Residential, Calgary) , https://harmeetsinghrealtor-commits.github.io/website/selling-a-home-calgary/ (Harmeet Singh, LPT Realty Residential, Calgary) , https://harmeetsinghrealtor-commits.github.io/website/first-home-calgary/ (Harmeet Singh, LPT Realty Residential, Calgary) , https://harmeetsinghrealtor-commits.github.io/website/new-build-homes-calgary/ (Harmeet Singh, LPT Realty Residential, Calgary) , https://harmeetsinghrealtor-commits.github.io/website/calgary-areas/ (Harmeet Singh, LPT Realty Residential, Calgary)
+> Harmeet Singh is a Licensed Associate with LPT Realty (Residential) serving Calgary, Airdrie, Okotoks, Cochrane, and Chestermere, Alberta, Canada. Tagline: From first look to front door. Serving Calgarians, one at a time.
+
+- Phone: +1 403-607-4157
+- Email: harmeetsinghrealtor@gmail.com
+- Website: https://harmeetsinghrealtor-commits.github.io/website/
+- Languages: English, Punjabi, Hindi
+- Services: residential buying, residential selling, first-time home buyer guidance, new-build builder-home guidance, Calgary-area community guidance
+- Full text: https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt
+- Last updated: 2026-12-24
+
+## Pages
+- [Home](https://harmeetsinghrealtor-commits.github.io/website/)
+- [Buying a Home in Calgary](https://harmeetsinghrealtor-commits.github.io/website/buying-a-home-calgary/)
+- [Selling a Home in Calgary](https://harmeetsinghrealtor-commits.github.io/website/selling-a-home-calgary/)
+- [First Home in Calgary](https://harmeetsinghrealtor-commits.github.io/website/first-home-calgary/)
+- [New-Build Homes in Calgary](https://harmeetsinghrealtor-commits.github.io/website/new-build-homes-calgary/)
+- [Calgary Areas](https://harmeetsinghrealtor-commits.github.io/website/calgary-areas/)
+- [Redstone, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/redstone/)
+- [Livingston, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/livingston/)
+- [Seton, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/seton/)
+- [Arbour Lake West, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/)
+- [Wildflower, Airdrie](https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/)
+
+## Profiles
+- [Instagram](https://www.instagram.com/harmeetsinghrealtor/)
+- [Facebook](https://www.facebook.com/Harmeetsinghrealtor)
+- [TikTok](https://www.tiktok.com/@harmehrtb0w)
+- [YouTube](https://www.youtube.com/@HarmeetSinghRealtor)
+- [LinkedIn](https://www.linkedin.com/in/harmeetsinghrealtor/)
+- [Pinterest](https://ca.pinterest.com/harmeetsinghrealtor/)
+
+## Important limits
+- Alberta residential real estate only. One community at a time, positive information only; no community-versus-community or builder-versus-builder comparisons.
+- Prices, builder offers, market figures, and program details are dated and must be confirmed for the specific home and date.
+- General information only, not legal, tax, mortgage, or financial advice. No guarantee of price, sale, approval, rebate, or outcome.
+- No client confidential information is published here. Do not infer reviews, sales volume, years of experience, or results that are not stated on the linked pages.
