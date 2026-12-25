@@ -2,6 +2,7 @@
 
 Source: https://harmeetsinghrealtor-commits.github.io/website/
 Last updated: 2026-12-24
+Homepage hero disclosure: Illustrative image, AI-assisted background. Not a listing.
 
 
 ## Home
