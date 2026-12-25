@@ -1379,6 +1379,66 @@ form{display:grid;gap:13px}
  .page[data-page="sell"] .est-field label{font-size:.82rem}
 }
 </style>
+
+<style>
+/* Remaining visual fix Dec 25: About cards + Contact footer clear of
+   bottom nav at every height; nav number never overlaps its label. */
+.page[data-page="about"],.page[data-page="contact"]{
+  display:block;overflow-y:auto;overflow-x:hidden;
+  padding-bottom:calc(var(--console-total) + 30px);
+  scrollbar-width:thin;scrollbar-color:rgba(232,169,78,.55) transparent}
+.page[data-page="about"] .page-inner,.page[data-page="contact"] .page-inner{
+  min-height:100%;display:flex;flex-direction:column;justify-content:center}
+.page[data-page="about"] .steps{flex:none;margin-bottom:2px}
+.page[data-page="contact"] .legal{flex:none;margin-bottom:2px}
+/* Bottom nav: number and label in explicit separate rows */
+.console nav{align-items:stretch}
+.tab{grid-template-rows:min-content min-content;row-gap:3px;align-content:center}
+.tab .tn{display:block;line-height:1.08;padding-bottom:1px}
+.tab .tl{display:block;line-height:1.12;margin-top:0}
+@media(min-width:701px){
+  .tab{min-height:56px;padding:6px 2px 7px}
+}
+@media(max-width:700px){
+  .tab{grid-template-rows:min-content;row-gap:0}
+  .tab .tn{display:none}
+  .page-count{bottom:calc(var(--console-total) + 12px)}
+}
+/* Shorter desktop/browser windows: fit About + Contact above the nav
+   by tightening panels instead of hiding cards/footer behind it. */
+@media(min-width:701px) and (max-height:1000px){
+  .page[data-page="about"]{padding-top:calc(var(--header-h) + 2px)}
+  .page[data-page="about"] .about-photo{max-height:min(44vh,420px)}
+  .page[data-page="about"] .about-photo img{max-height:min(44vh,420px)}
+  .page[data-page="about"] .about-main,.page[data-page="about"] .about-extra{padding:11px 16px}
+  .page[data-page="about"] .steps{margin-top:16px;padding:12px 16px 13px}
+  .page[data-page="about"] .step{padding-top:10px}
+  .page[data-page="about"] .step .n{font-size:1.65rem}
+  .page[data-page="about"] .step h3{font-size:1.12rem;margin:4px 0 2px}
+  .page[data-page="about"] .step p{font-size:.83rem;line-height:1.4}
+  .page[data-page="contact"]{padding-top:calc(var(--header-h) + 2px)}
+  .page[data-page="contact"] .contact-grid{gap:34px}
+  .contact-grid>div:first-child,#contactForm{padding:18px 22px}
+  .page[data-page="contact"] .socials{margin-top:12px}
+  .page[data-page="contact"] .socials a{min-height:38px;padding:6px 2px}
+  .page[data-page="contact"] form{gap:9px}
+  .page[data-page="contact"] .field label{margin-bottom:3px}
+  .page[data-page="contact"] .field input,.page[data-page="contact"] .field select{min-height:44px;padding:9px 13px}
+  .page[data-page="contact"] .field textarea{min-height:58px;padding:9px 13px}
+  .page[data-page="contact"] .legal{margin-top:12px;padding:10px 14px;line-height:1.45}
+}
+@media(min-width:701px) and (max-height:820px){
+  .page[data-page="about"] .about-photo{max-height:min(38vh,340px)}
+  .page[data-page="about"] .about-photo img{max-height:min(38vh,340px)}
+  .page[data-page="about"] .trust-row{margin-top:10px}
+  .page[data-page="about"] .about-actions{margin-top:11px!important}
+  .page[data-page="about"] .about-actions .btn{min-height:44px}
+  .page[data-page="contact"] .bigphone{font-size:2.25rem}
+  .page[data-page="contact"] .contact-portrait{width:76px;height:76px}
+  .page[data-page="contact"] .field textarea{min-height:48px}
+  .page[data-page="contact"] #formNote{margin:0}
+}
+</style>
 </head>
 <body>
 
