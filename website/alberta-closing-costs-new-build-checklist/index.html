@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How much cash do I need to close? Alberta calculator | Harmeet Singh, LPT Realty — Residential</title>
+<meta name="description" content="Simple Alberta closing-cost calculator for Calgary buyers. Slide the price, tap a few choices, see your cash needed. General information only.">
+<link rel="canonical" href="https://harmeetsinghrealtor-commits.github.io/website/alberta-closing-costs-new-build-checklist/">
+<meta name="author" content="Harmeet Singh, Licensed Associate, LPT Realty — Residential">
+<style>
+:root{--cream:#0b0b0d;--ink:#f5efe2;--green:#c9a45c;--green2:#e8a94e;--gold:#f4c87e;--card:#17171c;--muted:#ddd6c7;--line:#c9a45c}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);line-height:1.25;background:linear-gradient(180deg,#0b0b0d,#17130d 55%,#0b0b0d)}
+main{max-width:860px;margin:0 auto;padding:6px}
+header{background:#121216;color:#f5efe2;border:1px solid #c9a45c;border-radius:14px;padding:6px 14px 7px;margin-bottom:6px;text-align:center}
+.name{font-size:clamp(25px,4.5vw,34px);font-weight:900;letter-spacing:.06em;line-height:1.05}
+.who{font-size:14px;font-weight:700;color:var(--gold);line-height:1.25}
+h1{font-size:15px;font-weight:700;margin:2px 0 0;line-height:1.25}
+.page{display:none;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:9px 12px;margin-bottom:6px}
+.page.active{display:block}
+.lab{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin:0 0 4px}
+.lab .hint{font-weight:600;text-transform:none;letter-spacing:0}
+.block{margin-bottom:5px}
+.pricebox{background:#121216;border:1px solid var(--line);border-radius:14px;padding:5px 12px 4px}
+.pricerow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.bigprice{font-size:clamp(30px,5.5vw,42px);font-weight:900;color:var(--green);line-height:1.05;font-variant-numeric:tabular-nums}
+.typebox{display:flex;align-items:center;gap:4px;background:#0b0b0d;border:2px solid #c9a45c;border-radius:10px;padding:5px 8px}
+.typebox span{font-weight:800;color:var(--muted)}
+.typebox input{width:96px;border:0;outline:0;font-size:16px;font-weight:800;color:var(--ink);background:transparent}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:11px;border-radius:999px;margin:7px 0 3px;cursor:pointer;background:linear-gradient(90deg,#e8a94e var(--p,7%),#3a3428 var(--p,7%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#f4c87e;border:3px solid #0b0b0d;cursor:grab}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#f4c87e;border:3px solid #0b0b0d;cursor:grab}
+.ticks{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:var(--muted)}
+.seg{display:flex;gap:7px}
+.seg button{flex:1;padding:6px;border-radius:12px;border:2px solid #c9a45c;background:#121216;font-size:16px;font-weight:800;cursor:pointer;color:var(--ink);line-height:1.2}
+.seg button small{display:block;font-size:11px;font-weight:600;color:var(--muted)}
+.seg button[aria-pressed=true]{background:#c9a45c;border-color:#c9a45c;color:#1a1206}
+.seg button[aria-pressed=true] small{color:#1a1206}
+.downrow{display:flex;gap:7px}.downrow .seg{flex:3}
+.downtype{flex:1;display:flex;align-items:center;justify-content:center;gap:3px;background:#0b0b0d;border:2px solid #c9a45c;border-radius:12px;padding:4px}
+.downtype input{width:48px;border:0;outline:0;font-size:18px;font-weight:800;text-align:right;background:transparent;color:var(--ink)}
+.downtype span{font-weight:800;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:4px}.note b{color:var(--green)}
+.result{background:linear-gradient(135deg,#c9a45c,#e8a94e);color:#1a1206;border-radius:14px;padding:6px 12px;text-align:center;margin-bottom:6px}
+.rlab{font-size:14px;font-weight:700}
+.big{font-size:clamp(32px,5.5vw,42px);font-weight:900;line-height:1.08;font-variant-numeric:tabular-nums}
+.sub{font-size:13.5px;line-height:1.35}.sub b{color:#1a1206}
+.cta{display:block;text-align:center;background:#f5efe2;color:#1a1206;text-decoration:none;padding:8px;border-radius:999px;font-weight:900;font-size:15px}
+h2{font-size:20px;margin:0 0 7px;line-height:1.15}
+.p2grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:7px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-content:start}
+.grid label{font-size:11.5px;font-weight:700;color:var(--muted);display:block;line-height:1.25}
+.grid input,.grid select{width:100%;padding:5px 6px;border:1.5px solid #c9a45c;border-radius:8px;font-size:14px;background:#0b0b0d;margin-top:2px;color:var(--ink)}
+.checkbox{background:#121216;border:1px solid #c9a45c;border-left:5px solid #c9a45c;border-radius:10px;padding:7px 10px;font-size:12.5px;line-height:1.35;margin-top:8px;color:var(--ink)}
+.check{margin:3px 0 0;padding-left:16px}.check li{margin:2px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td{padding:3.5px 2px;border-bottom:1px solid #3a3428}td:last-child{text-align:right;font-variant-numeric:tabular-nums;font-weight:700}
+tr.total td{border-top:2px solid var(--green);border-bottom:0;font-size:14.5px;color:var(--green)}
+.foot{background:#0b0b0d;border:1px solid #c9a45c;color:#f5efe2;border-radius:12px;padding:7px 10px;font-size:11.5px;line-height:1.4}
+.foot a{color:#f4c87e;font-weight:700}
+nav{display:flex;gap:7px}
+.arrow{width:44px;flex:none;border-radius:12px;border:2px solid #c9a45c;background:#121216;color:#f4c87e;font-size:20px;font-weight:900;cursor:pointer}
+.arrow:disabled{opacity:.35}
+.tabs{flex:1;display:flex;gap:7px}
+.tabs button{flex:1;padding:6px;border-radius:12px;border:2px solid #c9a45c;background:#121216;color:var(--ink);font-weight:800;font-size:14px;cursor:pointer;line-height:1.25}
+.tabs button small{display:block;font-size:10px;font-weight:700;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.tabs button[aria-current=true]{background:#c9a45c;border-color:#c9a45c;color:#1a1206}
+.tabs button[aria-current=true] small{color:#1a1206}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f4c87e;outline-offset:2px}
+@media(max-width:620px){main{padding:5px}.page{padding:8px}.typebox input{width:82px;font-size:14px}.seg button{font-size:14px}.p2grid{gap:8px}.grid{gap:5px}.arrow{width:38px}.name{font-size:25px}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebPage","name":"Alberta Closing-Cost Calculator","author":{"@type":"Person","name":"Harmeet Singh","jobTitle":"Licensed Associate","affiliation":{"@type":"Organization","name":"LPT Realty — Residential"}},"dateModified":"2026-12-25","inLanguage":"en-CA","about":["Alberta closing costs","Calgary new-build registration","GST on new homes in Alberta"]}
+</script></head><body><main>
+<header><div class="name">HARMEET SINGH</div><div class="who">Licensed Associate · LPT Realty — Residential · Calgary &amp; area</div><h1>Cash needed to close? Slide · tap · answer</h1></header>
+
+<section class="page active" aria-label="Page 1 calculator"><div class="block">
+<div class="lab"><span>1 · Home price</span><span class="hint">Slide the bar, or type it</span></div>
+<div class="pricebox">
+<div class="pricerow"><div class="bigprice" id="bigPrice">$500,000</div>
+<label class="typebox"><span>$</span><input id="price" type="number" min="300000" max="3000000" step="5000" value="500000" inputmode="numeric" aria-label="Home price in dollars, type your own"></label></div>
+<input id="priceBar" type="range" min="300000" max="3000000" step="5000" value="500000" aria-label="Home price bar, 300 thousand to 3 million dollars">
+<div class="ticks"><span>$300K</span><span>$1M</span><span>$2M</span><span>$3M</span></div>
+</div></div>
+
+<div class="block"><div class="lab"><span>2 · Resale or new build?</span></div>
+<div class="seg" role="group" aria-label="Home type">
+<button type="button" id="btnResale" aria-pressed="true">Resale home<small>Someone lived there before</small></button>
+<button type="button" id="btnNew" aria-pressed="false">New build<small>From a builder</small></button></div></div>
+
+<div class="block"><div class="lab"><span>3 · Down payment</span><span class="hint">Tap one, or type your %</span></div>
+<div class="downrow">
+<div class="seg" role="group" aria-label="Down payment percent">
+<button type="button" data-down="5" aria-pressed="false">5%</button>
+<button type="button" data-down="10" aria-pressed="false">10%</button>
+<button type="button" data-down="20" aria-pressed="true">20%</button></div>
+<label class="downtype"><input id="down" type="number" min="0" max="100" step="0.5" value="20" inputmode="decimal" aria-label="Down payment percent, type your own"><span>%</span></label></div>
+<div class="note" id="downNote">—</div></div>
+
+<div class="result" aria-live="polite">
+<div class="rlab">Cash you need at closing · estimate</div>
+<div class="big" id="cash">—</div>
+<div class="sub" id="sub">—</div></div>
+<a class="cta" href="tel:+14036074157">Questions? Call or text Harmeet · 403-607-4157</a>
+</section>
+
+<section class="page" aria-label="Page 2 details">
+<h2>Details / adjust</h2>
+<div class="p2grid"><div>
+<div class="grid">
+<div><label>Deposit already paid ($)<input id="deposit" type="number" min="0" step="500" value="0"></label></div>
+<div><label>Legal / notary ($)<input id="legal" type="number" min="0" step="50" value="1800"></label></div>
+<div><label>Home inspection ($)<input id="inspection" type="number" min="0" step="25" value="500"></label></div>
+<div><label>Appraisal ($)<input id="appraisal" type="number" min="0" step="25" value="0"></label></div>
+<div><label>Title insurance ($)<input id="title" type="number" min="0" step="25" value="300"></label></div>
+<div><label>Tax / condo adjustments ($)<input id="adjust" type="number" step="50" value="750"></label></div>
+<div><label>Buffer: moving, setup ($)<input id="other" type="number" min="0" step="50" value="1000"></label></div>
+<div id="gstWrap" style="display:none"><label>New-build price includes GST?
+<select id="gstincl"><option value="no">No — GST is extra</option><option value="yes">Yes — GST included</option></select></label></div>
+<div id="firstWrap" style="display:none"><label>First-time buyer?
+<select id="first"><option value="no">No / not sure</option><option value="yes">Yes — show possible GST rebate</option></select></label></div>
+</div>
+<div class="checkbox"><strong>New-build checklist</strong><ul class="check"><li>Before first showhome visit, ask how your realtor must be registered.</li><li>Get GST, deposit, closing date, warranty in writing. Keep dated price sheets.</li></ul></div></div><div><table id="rows"></table>
+</div></div><div class="foot">Alberta Land Titles: $50 + $5 per $5,000 (transfer + mortgage). GST rebate assumes credited at closing; if claimed later, cash needed is higher until paid. <strong>General information only</strong> — not a quote, tax advice, or guarantee. Confirm with lawyer/notary, lender, builder, tax professional. Numbers stay in your browser. Updated Dec 25, 2026.<br>Sources: <a href="https://www.canada.ca/en/financial-consumer-agency/services/buying-home.html">FCAC (plan 1.5–4%)</a> · <a href="https://www.alberta.ca/system/files/sartr-land-titles-and-surveys-common-documents-fee-schedule.pdf">Alberta Land Titles</a> · <a href="https://www.canada.ca/en/revenue-agency/services/tax/businesses/topics/gst-hst-businesses/gst-hst-rebates/first-time-home-buyers-gst-hst-rebate/what-rebate.html">CRA GST rebate</a> · <a href="https://www.alberta.ca/new-home-warranty-overview">Alberta warranty</a> · Guides: <a href="https://harmeetsinghrealtor-commits.github.io/website/buying-a-home-calgary/">Buying</a> · <a href="https://harmeetsinghrealtor-commits.github.io/website/first-home-calgary/">First home</a> · <a href="https://harmeetsinghrealtor-commits.github.io/website/new-build-homes-calgary/">New builds</a></div></section>
+
+<nav aria-label="Calculator pages">
+<button class="arrow" id="prev" aria-label="Previous page" disabled>‹</button>
+<div class="tabs">
+<button type="button" data-page="0" aria-current="true">1 · Calculator<small>Price · down · answer</small></button>
+<button type="button" data-page="1" aria-current="false">2 · Details<small>Adjust · checklist</small></button></div>
+<button class="arrow" id="next" aria-label="Next page">›</button>
+</nav>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const money=n=>n.toLocaleString('en-CA',{style:'currency',currency:'CAD',maximumFractionDigits:0});
+const val=id=>Math.max(0,Number($(id).value)||0), signed=id=>Number($(id).value)||0;
+const MIN=300000,MAX=3000000;
+let isNew=false,page=0;
+const landTitles=v=>v>0?50+5*Math.ceil(v/5000):0;
+function show(p){page=Math.min(1,Math.max(0,p));
+ document.querySelectorAll('.page').forEach((el,i)=>el.classList.toggle('active',i===page));
+ document.querySelectorAll('[data-page]').forEach((b,i)=>b.setAttribute('aria-current',String(i===page)));
+ $('prev').disabled=page===0;$('next').disabled=page===1;}
+document.querySelectorAll('[data-page]').forEach(b=>b.onclick=()=>show(Number(b.dataset.page)));
+$('prev').onclick=()=>show(page-1);$('next').onclick=()=>show(page+1);
+document.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName))return;
+ if(e.key==='ArrowRight')show(page+1);if(e.key==='ArrowLeft')show(page-1);});
+function paintBar(){const p=(Number($('priceBar').value)-MIN)/(MAX-MIN)*100;$('priceBar').style.setProperty('--p',p+'%');}
+function calc(){
+ const price=Math.min(MAX,Math.max(MIN,val('price')||MIN));
+ const downPct=Math.min(100,val('down')), down=price*downPct/100, mortgage=Math.max(0,price-down);
+ let gst=0,rebate=0; const gstIncl=$('gstincl').value==='yes';
+ if(isNew){ gst=gstIncl?price-price/1.05:price*0.05;
+  if($('first').value==='yes'){ const value=gstIncl?price/1.05:price;
+   if(value<=1000000)rebate=Math.min(gst,50000);
+   else if(value<1500000)rebate=Math.min(gst,50000*(1500000-value)/500000); } }
+ const rows=[['Down payment ('+downPct+'%)',down],['Deposit already paid',-val('deposit')],
+  ['Land Titles — transfer',landTitles(price)],['Land Titles — mortgage',landTitles(mortgage)],
+  ['Legal / notary',val('legal')],['Inspection',val('inspection')],['Appraisal',val('appraisal')],
+  ['Title insurance',val('title')],['Adjustments',signed('adjust')],['Buffer',val('other')]];
+ if(isNew&&gst&&!gstIncl)rows.push(['GST on new build',gst]);
+ if(isNew&&gst&&gstIncl)rows.push(['GST already in price (not added)',0]);
+ if(rebate)rows.push(['Possible first-time GST rebate',-rebate]);
+ const closing=rows.slice(2).reduce((s,r)=>s+r[1],0);
+ const cash=Math.max(0,down-val('deposit')+closing);
+ $('bigPrice').textContent=money(price);
+ $('cash').textContent=money(cash);
+ $('sub').innerHTML='Down payment <b>'+money(down)+'</b> + closing costs <b>'+money(closing)+'</b>'+(val('deposit')?' − deposit paid <b>'+money(val('deposit'))+'</b>':'')+'<br>Safe plan range for closing costs alone: '+money(price*0.015)+' – '+money(price*0.04);
+ $('downNote').innerHTML='On a <b>'+money(price)+'</b> home, '+downPct+'% down is <b>'+money(down)+'</b>. '+(isNew?'New build: GST and registration matter — page 2 has the checklist.':'Resale: no GST on the price in most cases.');
+ $('rows').innerHTML=rows.map(r=>'<tr><td>'+r[0]+'</td><td>'+money(r[1])+'</td></tr>').join('')
+  +'<tr class="total"><td>Cash needed at closing</td><td>'+money(cash)+'</td></tr>';
+ $('gstWrap').style.display=isNew?'block':'none';
+ $('firstWrap').style.display=isNew?'block':'none';
+ paintBar();
+}
+function setType(n){isNew=n;$('btnResale').setAttribute('aria-pressed',String(!n));$('btnNew').setAttribute('aria-pressed',String(n));calc();}
+$('btnResale').onclick=()=>setType(false);$('btnNew').onclick=()=>setType(true);
+$('priceBar').addEventListener('input',()=>{$('price').value=$('priceBar').value;calc();});
+$('price').addEventListener('input',()=>{const v=val('price');if(v>=MIN&&v<=MAX)$('priceBar').value=v;calc();});
+$('price').addEventListener('change',()=>{const v=Math.min(MAX,Math.max(MIN,val('price')||MIN));$('price').value=v;$('priceBar').value=v;calc();});
+document.querySelectorAll('[data-down]').forEach(b=>b.onclick=()=>{$('down').value=b.dataset.down;syncDown();calc();});
+function syncDown(){document.querySelectorAll('[data-down]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.down)===Number($('down').value))));}
+$('down').addEventListener('input',()=>{syncDown();calc();});
+['deposit','legal','inspection','appraisal','title','adjust','other','gstincl','first'].forEach(id=>$(id).addEventListener('input',calc));
+calc();
+</script></body></html>

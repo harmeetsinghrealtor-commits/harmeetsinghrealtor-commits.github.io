@@ -8,7 +8,7 @@
 - Languages: English, Punjabi, Hindi
 - Services: residential buying, residential selling, first-time home buyer guidance, new-build builder-home guidance, Calgary-area community guidance
 - Full text: https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt
-- Last updated: 2026-12-24
+- Last updated: 2026-12-25
 
 ## Pages
 - [Home](https://harmeetsinghrealtor-commits.github.io/website/)
@@ -22,6 +22,7 @@
 - [Seton, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/seton/)
 - [Arbour Lake West, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/)
 - [Wildflower, Airdrie](https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/)
+- [Alberta Closing-Cost Calculator](https://harmeetsinghrealtor-commits.github.io/website/alberta-closing-costs-new-build-checklist/) — slide the price ($300,000–$3,000,000), tap resale/new build and down payment, see estimated cash needed at closing plus a new-build registration/GST checklist. General information only, updated 2026-12-25.
 
 ## Profiles
 - [Instagram](https://www.instagram.com/harmeetsinghrealtor/)
