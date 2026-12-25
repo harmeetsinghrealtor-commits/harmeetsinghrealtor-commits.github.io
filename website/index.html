@@ -1331,6 +1331,20 @@ form{display:grid;gap:13px}
 .page[data-page="contact"] .lead-area{display:block;text-align:left;
   margin-left:0;padding-left:0}
 .brand b,.brand span{display:block;text-align:left;margin-left:0;padding-left:0}
+
+/* Harmeet Dec 25: Calgary line sits at the bottom of the brand block,
+   directly under LPT Realty Residential, same left edge as Harmeet Singh.
+   It is not down by the From first look headline. */
+:root{--header-h:124px}
+.brand-area{display:block;text-align:left;margin:4px 0 0;padding:0;
+  font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;font-weight:800;
+  color:#f7e3b8;white-space:nowrap;text-shadow:0 2px 14px rgba(0,0,0,.85)}
+@media(min-width:701px) and (max-height:820px){:root{--header-h:114px}}
+@media(max-width:700px){
+  .brand b{font-size:1.5rem}
+  .brand span{font-size:.6rem}
+  .brand-area{font-size:.54rem;letter-spacing:.12em;margin-top:2px}
+}
 </style>
 </head>
 <body>
@@ -1340,7 +1354,7 @@ form{display:grid;gap:13px}
 <header>
   <nav class="nav" aria-label="Main">
     <button type="button" class="brand" data-go="home" aria-label="Harmeet Singh — back to home page">
-      <b>Harmeet Singh</b><span>LPT Realty · Residential</span>
+      <b>Harmeet Singh</b><span>LPT Realty · Residential</span><span class="brand-area">Calgary &amp; Surrounding Areas</span>
     </button>
     <div class="nav-right">
       <button type="button" class="tour-guide-btn" data-tour-open aria-label="Take a guided tour of this website">◎ Guide</button>
@@ -1362,7 +1376,7 @@ form{display:grid;gap:13px}
       <button type="button" class="home-guide" data-tour-open aria-label="Take a guided tour of this website">◎ Guide — take the tour</button>
       <div class="home-inner">
         <div class="hero-copy">
-          <p class="eyebrow">Calgary &amp; Surrounding Areas</p>
+          
           <h1>From first look to <em>front door.</em></h1>
           <p class="hero-tagline">Serving Calgarians, one at a time.</p>
           <p class="sub">Licensed Associate helping you buy or sell across Calgary, Airdrie, Cochrane, Chestermere and Okotoks — clear numbers, straight answers, no pressure.</p>
