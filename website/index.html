@@ -30,7 +30,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"RealEstateAgent","name":"Harmeet Singh","alternateName":"Harmeet Singh Realtor","slogan":"From first look to front door. Serving Calgarians, one at a time.","url":"https://harmeetsinghrealtor-commits.github.io/website/","jobTitle":"Licensed Associate, LPT Realty Residential","telephone":"+1-403-607-4157","email":"harmeetsinghrealtor@gmail.com","image":"https://harmeetsinghrealtor-commits.github.io/website/","priceRange":"Residential","areaServed":["Calgary","Airdrie","Cochrane","Chestermere","Okotoks"],"knowsLanguage":["English","Punjabi","Hindi"],"knowsAbout":["Residential buying","Residential selling","First-time home buyers","New build homes","Closing costs"],"parentOrganization":{"@type":"Organization","name":"LPT Realty"},"contactPoint":{"@type":"ContactPoint","telephone":"+1-403-607-4157","contactType":"sales","availableLanguage":["English","Punjabi","Hindi"]},"sameAs":["https://www.instagram.com/harmeetsinghrealtor","https://www.facebook.com/Harmeetsinghrealtor/","https://www.tiktok.com/@harmehrtb0w","https://www.youtube.com/@HarmeetSinghRealtor","https://ca.pinterest.com/harmeetsinghrealtor/","https://www.linkedin.com/in/harmeetsinghrealtor","https://www.google.com/maps/place/Harmeet+Singh/@51.0125833,-114.1485956,10z/data=!3m1!4b1!4m6!3m5!1s0x24352e1b41a32fb3:0x7b4820eb29a959f6!8m2!3d51.0125833!4d-114.1485956!16s%2Fg%2F11_22fq_8n?hl=en"]},
+{"@type":"RealEstateAgent","name":"Harmeet Singh","alternateName":"Harmeet Singh Realtor","slogan":"From first look to front door. Serving Calgarians, one at a time.","url":"https://harmeetsinghrealtor-commits.github.io/website/","jobTitle":"Licensed Associate, LPT Realty Residential","telephone":"+1-403-607-4157","email":"harmeetsinghrealtor@gmail.com","image":"https://harmeetsinghrealtor-commits.github.io/website/","priceRange":"Residential","areaServed":["Calgary","Airdrie","Cochrane","Chestermere","Okotoks"],"knowsLanguage":["English","Punjabi","Hindi"],"knowsAbout":["Residential buying","Residential selling","First-time home buyers","New build homes","Closing costs"],"parentOrganization":{"@type":"Organization","name":"LPT Realty"},"contactPoint":{"@type":"ContactPoint","telephone":"+1-403-607-4157","contactType":"sales","availableLanguage":["English","Punjabi","Hindi"]},"sameAs":["https://www.instagram.com/harmeetsinghrealtor","https://www.facebook.com/Harmeetsinghrealtor/","https://www.tiktok.com/@harmeetsingh.realtor","https://www.youtube.com/@HarmeetSinghRealtor","https://ca.pinterest.com/harmeetsinghrealtor/","https://www.linkedin.com/in/harmeetsinghrealtor","https://www.google.com/maps/place/Harmeet+Singh/@51.0125833,-114.1485956,10z/data=!3m1!4b1!4m6!3m5!1s0x24352e1b41a32fb3:0x7b4820eb29a959f6!8m2!3d51.0125833!4d-114.1485956!16s%2Fg%2F11_22fq_8n?hl=en"]},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"How much down payment do I need?","acceptedAnswer":{"@type":"Answer","text":"For an insured mortgage in Canada, the general minimum is 5% on the first $500,000 of the price and 10% on the portion above that. Confirm your exact numbers with a lender or mortgage broker."}},
 {"@type":"Question","name":"What other costs should I budget for when buying?","acceptedAnswer":{"@type":"Answer","text":"Legal fees, land title registration, adjustments, home inspection and moving costs. GST applies to new builds, not most resale homes."}},
@@ -1211,7 +1211,63 @@ form{display:grid;gap:13px}
   .page[data-page="about"] .step p{display:none}
 }
 </style>
-<meta name="p:domain_verify" content="f21939be39f5990a9e2f78451766feed"/><meta name="google-site-verification" content="UBhfB5-iafN4GKOfLNbUmFRaQ7ZmBh1DitTZGna5PmU"/><link rel="alternate" type="text/plain" title="AI-readable site summary" href="https://harmeetsinghrealtor-commits.github.io/website/llms.txt"><link rel="alternate" type="text/plain" title="AI-readable full text" href="https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt"></head>
+<meta name="p:domain_verify" content="f21939be39f5990a9e2f78451766feed"/><meta name="google-site-verification" content="UBhfB5-iafN4GKOfLNbUmFRaQ7ZmBh1DitTZGna5PmU"/><link rel="alternate" type="text/plain" title="AI-readable site summary" href="https://harmeetsinghrealtor-commits.github.io/website/llms.txt"><link rel="alternate" type="text/plain" title="AI-readable full text" href="https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt">
+<style id="visual-readability-fix-dec25">
+/* Dec 25 visual fix: inner pages show the Calgary skyline only.
+   The shared background image is the hero composite (skyline + portrait
+   on the right); at 200% size / left position only the skyline half is
+   visible, so there is no dim "ghost portrait" behind inner content and
+   the Contact form no longer covers a face. Home hero is untouched. */
+:root{--muted:#d8d1c1}
+.page:not(.page-home):not(.page-areas)::before{
+  background:var(--bg-img) 0% 58%/200% auto no-repeat;opacity:.82}
+.page:not(.page-home):not(.page-areas)::after{
+  background:linear-gradient(0deg,rgba(9,10,15,.84) 0%,rgba(9,10,15,.30) 48%,rgba(9,10,15,.50) 100%)}
+.page-areas img.bg{opacity:.82;object-position:0% 58%;
+  transform:scale(2);transform-origin:0% 58%}
+.page-areas::after{
+  background:linear-gradient(0deg,rgba(9,10,15,.84) 0%,rgba(9,10,15,.30) 48%,rgba(9,10,15,.50) 100%)}
+@media(max-aspect-ratio:1/1){
+  .page:not(.page-home):not(.page-areas)::before{
+    background:var(--bg-img) 10% 58%/cover no-repeat;opacity:.68}
+  .page-areas img.bg{transform:none;object-position:10% 58%;opacity:.68}
+}
+/* solid panels behind small text so it never sits busy over buildings */
+.card,.est,.area,.area-detail{background:rgba(10,12,18,.93);backdrop-filter:blur(10px)}
+.page:not(.page-home) .lead,.page:not(.page-home) .checks,
+.page:not(.page-home) .faq-list,.page:not(.page-home) .steps,
+.page:not(.page-home) .about-text,.page:not(.page-home) .trust-row{
+  background:rgba(9,11,17,.78);border:1px solid rgba(255,255,255,.10);
+  border-radius:16px;padding:14px 18px;backdrop-filter:blur(8px)}
+.page:not(.page-home) .checks{margin:16px 0}
+.page:not(.page-home) .faq-list{margin-top:16px;padding:6px 18px}
+.page:not(.page-home) .steps{margin-top:22px;padding:16px 18px 18px}
+.page:not(.page-home) .eyebrow{display:inline-block;background:rgba(9,11,17,.66);
+  padding:4px 12px;border-radius:999px}
+.page:not(.page-home) h2{text-shadow:0 2px 22px rgba(0,0,0,.85),0 1px 6px rgba(0,0,0,.9)}
+.card p,.area p,.step p,details p{color:var(--muted)}
+/* contact: form and details on solid panels, clear of the background */
+.contact-grid>div:first-child,#contactForm{
+  background:rgba(9,11,17,.92);border:1px solid rgba(255,255,255,.12);
+  border-radius:20px;padding:24px 26px;backdrop-filter:blur(10px)}
+.contact-grid .socials{margin-top:14px}
+.page[data-page="contact"] .legal{
+  background:rgba(9,11,17,.82);border-radius:14px;padding:12px 16px}
+.field input,.field select,.field textarea{background:rgba(16,19,27,.96)}
+@media(max-width:700px){
+  .page:not(.page-home) .lead,.page:not(.page-home) .checks,
+  .page:not(.page-home) .faq-list,.page:not(.page-home) .steps,
+  .page:not(.page-home) .about-text,.page:not(.page-home) .trust-row{
+    padding:9px 12px;margin-inline:-6px;border-radius:13px}
+  .page:not(.page-home) .checks{margin-top:10px;margin-bottom:10px}
+  .page:not(.page-home) .faq-list{padding:2px 12px;margin-top:10px}
+  .page:not(.page-home) .steps{margin-top:12px;padding:10px 12px 12px}
+  .contact-grid>div:first-child,#contactForm{padding:13px 14px;margin-inline:-6px;border-radius:16px}
+  .page[data-page="contact"] .legal{padding:8px 11px;margin-inline:-6px}
+  .page[data-page="contact"] form{gap:7px}
+}
+</style>
+</head>
 <body>
 
 <div class="progress" id="progress" aria-hidden="true"></div>
@@ -1402,7 +1458,7 @@ form{display:grid;gap:13px}
               <a href="https://www.google.com/maps/place/Harmeet+Singh/@51.0125833,-114.1485956,10z/data=!3m1!4b1!4m6!3m5!1s0x24352e1b41a32fb3:0x7b4820eb29a959f6!8m2!3d51.0125833!4d-114.1485956!16s%2Fg%2F11_22fq_8n?hl=en" target="_blank" rel="noopener" aria-label="Google profile and reviews">Google reviews ↗</a>
               <a href="https://www.instagram.com/harmeetsinghrealtor" target="_blank" rel="noopener" aria-label="Instagram, @harmeetsinghrealtor">Instagram ↗</a>
               <a href="https://www.facebook.com/Harmeetsinghrealtor/" target="_blank" rel="noopener" aria-label="Facebook Page, Harmeet Singh Realtor">Facebook ↗</a>
-              <a href="https://www.tiktok.com/@harmehrtb0w" target="_blank" rel="noopener" aria-label="TikTok, @harmehrtb0w">TikTok ↗</a>
+              <a href="https://www.tiktok.com/@harmeetsingh.realtor" target="_blank" rel="noopener" aria-label="TikTok, @harmeetsingh.realtor">TikTok ↗</a>
               <a href="https://www.youtube.com/@HarmeetSinghRealtor" target="_blank" rel="noopener" aria-label="YouTube, @HarmeetSinghRealtor">YouTube ↗</a>
               <a href="https://ca.pinterest.com/harmeetsinghrealtor/" target="_blank" rel="noopener" aria-label="Pinterest, harmeetsinghrealtor">Pinterest ↗</a>
               <a href="https://www.linkedin.com/in/harmeetsinghrealtor" target="_blank" rel="noopener" aria-label="LinkedIn, Harmeet Singh">LinkedIn ↗</a>
@@ -1454,7 +1510,7 @@ form{display:grid;gap:13px}
             <ul class="socials">
               <li><a href="https://www.instagram.com/harmeetsinghrealtor" target="_blank" rel="noopener">Instagram <span>@harmeetsinghrealtor</span></a></li>
               <li><a href="https://www.facebook.com/Harmeetsinghrealtor/" target="_blank" rel="noopener">Facebook <span>Harmeet Singh Realtor</span></a></li>
-              <li><a href="https://www.tiktok.com/@harmehrtb0w" target="_blank" rel="noopener">TikTok <span>@harmehrtb0w</span></a></li>
+              <li><a href="https://www.tiktok.com/@harmeetsingh.realtor" target="_blank" rel="noopener">TikTok <span>@harmeetsingh.realtor</span></a></li>
               <li><a href="https://www.youtube.com/@HarmeetSinghRealtor" target="_blank" rel="noopener">YouTube <span>@HarmeetSinghRealtor</span></a></li>
               <li><a href="https://ca.pinterest.com/harmeetsinghrealtor/" target="_blank" rel="noopener">Pinterest <span>@harmeetsinghrealtor</span></a></li>
               <li><a href="https://www.linkedin.com/in/harmeetsinghrealtor" target="_blank" rel="noopener">LinkedIn <span>Harmeet Singh</span></a></li>
