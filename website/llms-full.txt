@@ -1,7 +1,7 @@
 # Harmeet Singh Realtor — full public website text
 
 Source: https://harmeetsinghrealtor-commits.github.io/website/
-Last updated: 2026-12-24
+Last updated: 2026-12-26
 Homepage hero disclosure: Illustrative image, AI-assisted background. Not a listing.
 
 

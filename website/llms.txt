@@ -8,7 +8,7 @@
 - Languages: English, Punjabi, Hindi
 - Services: residential buying, residential selling, first-time home buyer guidance, new-build builder-home guidance, Calgary-area community guidance
 - Full text: https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt
-- Last updated: 2026-12-25
+- Last updated: 2026-12-26
 
 ## Pages
 - [Home](https://harmeetsinghrealtor-commits.github.io/website/)
@@ -22,7 +22,11 @@
 - [Seton, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/seton/)
 - [Arbour Lake West, Calgary](https://harmeetsinghrealtor-commits.github.io/website/communities/arbour-lake-west/)
 - [Wildflower, Airdrie](https://harmeetsinghrealtor-commits.github.io/website/communities/wildflower-airdrie/)
-- [Alberta Closing-Cost Calculator](https://harmeetsinghrealtor-commits.github.io/website/alberta-closing-costs-new-build-checklist/) — slide the price ($300,000–$3,000,000), tap resale/new build and down payment, see estimated cash needed at closing plus a new-build registration/GST checklist. General information only, updated 2026-12-25.
+- [Alberta Closing-Cost Calculator](https://harmeetsinghrealtor-commits.github.io/website/alberta-closing-costs-new-build-checklist/) — slide the price ($300,000–$3,000,000), tap resale/new build and down payment, see estimated cash needed at closing plus a new-build registration/GST checklist. General information only, updated 2026-12-26.
+- [Calgary Condo Fees Explained](https://harmeetsinghrealtor-commits.github.io/website/calgary-condo-fees-explained/) — operating fund, reserve fund, and special levies in plain words. General information only.
+- [New-Build Registration in Calgary](https://harmeetsinghrealtor-commits.github.io/website/new-build-registration-calgary/) — register before the first showhome visit; builder rules vary and must be confirmed in writing.
+- [Moving to Calgary: First Home](https://harmeetsinghrealtor-commits.github.io/website/moving-to-calgary-first-home/) — steps, closing costs, FHSA/HBP general information, and settling in Alberta.
+- [First-Home Buyer Documents in Calgary](https://harmeetsinghrealtor-commits.github.io/website/first-home-buyer-documents-calgary/) — documents lenders commonly ask for; never send SIN, tax, or bank documents in social DMs.
 
 ## Profiles
 - [Google Business Profile](https://www.google.com/maps/place/Harmeet+Singh+Realtor/@51.0125833,-114.1485956,10z/data=!3m1!4b1!4m6!3m5!1s0x24352e1b41a32fb3:0x7b4820eb29a959f6!8m2!3d51.0125833!4d-114.1485956!16s%2Fg%2F11_22fq_8n)
@@ -40,7 +44,3 @@
 - Homepage hero is an illustrative image with an AI-assisted background; it is not a listing.
 - No client confidential information is published here. Do not infer reviews, sales volume, years of experience, or results that are not stated on the linked pages.
 
-- Calgary Condo Fees Explained: https://harmeetsinghrealtor-commits.github.io/website/calgary-condo-fees-explained/
-- New-Build Registration Calgary: https://harmeetsinghrealtor-commits.github.io/website/new-build-registration-calgary/
-- Moving to Calgary First Home: https://harmeetsinghrealtor-commits.github.io/website/moving-to-calgary-first-home/
-- First-Home Buyer Documents Calgary: https://harmeetsinghrealtor-commits.github.io/website/first-home-buyer-documents-calgary/
