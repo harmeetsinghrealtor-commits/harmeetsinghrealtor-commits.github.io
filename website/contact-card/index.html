@@ -18,7 +18,7 @@ h1{font-size:25px;line-height:1.05;margin:0;letter-spacing:-.02em}
 .progressTop{display:flex;justify-content:space-between;color:#68736b;font-size:12px;font-weight:700;margin-bottom:6px}
 .progress{height:9px;background:#e0e7d8;border:1px solid #c4d6c6;border-radius:99px;overflow:hidden}
 .bar{height:100%;width:10%;background:linear-gradient(90deg,#174c3a,#2e7d5f);border-radius:99px;transition:width .35s ease}
-#stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden;animation:fade .22s ease}
+#stage{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior:contain;animation:fade .22s ease}#stage::-webkit-scrollbar{display:none}#stage>*{flex-shrink:0}#stage>.opts{flex-shrink:1}#stage>textarea{flex-shrink:1}
 @keyframes fade{from{opacity:.35;transform:translateY(4px)}to{opacity:1;transform:none}}
 .q{font-size:22px;line-height:1.18;font-weight:900;letter-spacing:-.02em;margin:1px 0 6px;flex:0 0 auto}
 .hint{color:#5c665f;font-size:13px;line-height:1.35;margin:0 0 10px;flex:0 0 auto}
@@ -101,9 +101,9 @@ const flows={
   ['What would you like to ask Harmeet?','question','textarea','Please don’t send ID, tax, or bank documents.']]}
 };
 const HUBSPOT_PORTAL_ID='344030885';const HUBSPOT_FORM_GUID='020bc50f-5f92-4002-831f-46abfcaef373';/* public form GUID only; never put a private token here */
-let branch=null,step=0,answers={},preference='',replyTime='',editing=false,screen='home';
+let branch=null,step=0,answers={},preference='',replyTime='',editing=false,screen='home',contactDraft={name:'',contact:'',consent:false};
 const params=new URLSearchParams(location.search);
-const CTX={calculator:'From the Alberta closing-cost calculator — ask about closing costs, GST, or cash to close.',buying:'From the Buying a home page.',selling:'From the Selling a home page.',newbuild:'From the New-build homes page — register before your first showhome visit.',firsthome:'From the First home page.'};
+const CTX={calculator:'From the Alberta closing-cost calculator — ask about closing costs, GST, or cash to close.',buying:'From the Buying a home page.',selling:'From the Selling a home page.',newbuild:'From the New-build homes page — register before your first showhome visit.',firsthome:'From the First home page.',areas:'From the Calgary areas page — tell Harmeet which area you like.'};
 let sourceContext=params.get('from')||'website-card';
 if(params.get('community'))sourceContext='community:'+params.get('community');
 function track(ev,extra){window.dataLayer=window.dataLayer||[];const d=Object.assign({event:'button_card_'+ev,source:sourceContext,branch:branch||'',step:step},extra||{});window.dataLayer.push(d);if(window.console)console.info('[button-card]',d)}
@@ -111,16 +111,17 @@ const stage=document.getElementById('stage'),bar=document.getElementById('bar'),
 function esc(s){return String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setProgress(pct,label,time){bar.style.width=pct+'%';stepLabel.textContent=label;timeLabel.textContent=time}
 function updateEscape(){const r=document.getElementById('escapeRow'),b=document.getElementById('backBtn');if(r)r.classList.toggle('hasBack',!!branch);if(b)b.textContent=editing?'\u2190 Back to last page':(screen==='ask'&&step>0)||screen==='contact'?'\u2190 Back to previous':'\u2190 Back to first page'}
-function backStep(){track('back_step',{screen:screen});if(editing){editing=false;return contact()}if(screen==='contact'){step=flows[branch].qs.length-1;return ask()}if(screen==='ask'&&step>0){step--;return ask()}home()}
-function home(){document.querySelector('.card').classList.remove('compact');branch=null;screen='home';updateEscape();step=0;answers={};preference='';replyTime='';editing=false;intro.style.display='block';
+function saveContactDraft(){const n=document.getElementById('name'),c=document.getElementById('contact'),k=document.getElementById('consent');if(n)contactDraft.name=n.value;if(c)contactDraft.contact=c.value;if(k)contactDraft.consent=k.checked}
+function backStep(){saveContactDraft();track('back_step',{screen:screen});if(editing){editing=false;return contact()}if(screen==='contact'){step=flows[branch].qs.length-1;return ask()}if(screen==='ask'&&step>0){step--;return ask()}home()}
+function home(){document.querySelector('.card').classList.remove('compact');branch=null;screen='home';updateEscape();step=0;answers={};preference='';replyTime='';editing=false;contactDraft={name:'',contact:'',consent:false};intro.style.display='block';
  const cx=document.getElementById('ctx');const comm=params.get('community');
  if(comm){cx.textContent='Asking about '+comm+' — Harmeet will reply personally.';cx.style.display='block'}
  else if(CTX[params.get('from')]){cx.textContent=CTX[params.get('from')];cx.style.display='block'}
  track('start');setProgress(8,'Step 1 · Start','Tap one option');
  stage.innerHTML='<div class="q">How can Harmeet help?</div><p class="hint">Choose one. You stay in control — the next question appears right here.</p><div class="opts">'+
  Object.entries(flows).map(([k,v])=>`<button class="opt" onclick="start('${k}',this)"><span>${v.label}<small>${v.sub}</small></span><span class="arrow">›</span></button>`).join('')+'</div>';}
-function typeOwn(){track('type_escape');if(branch==='question'){const t=document.getElementById('txt');if(t)t.focus();return}start('question',document.querySelector('.opt')||document.body)}
-function start(k,btn){track('branch',{branch:k});document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');btn.classList.add('selected');branch=k;updateEscape();step=0;answers={goal:flows[k].label};setTimeout(ask,130)}
+function typeOwn(){saveContactDraft();track('type_escape');if(branch==='question'&&screen==='ask'){const t=document.getElementById('txt');if(t)t.focus();return}editing=false;if(!branch)answers={goal:flows.question.label};else answers.goal=flows.question.label;branch='question';step=0;document.querySelector('.card').classList.add('compact');ask()}
+function start(k,btn){track('branch',{branch:k});document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');btn.classList.add('selected');branch=k;editing=false;preference='';replyTime='';contactDraft={name:'',contact:'',consent:false};updateEscape();step=0;answers={goal:flows[k].label};setTimeout(ask,130)}
 function ask(){screen='ask';updateEscape();intro.style.display='none';document.querySelector('.card').classList.add('compact');const qs=flows[branch].qs;
  if(step>=qs.length)return contact();
  setProgress(100*(step+1)/(qs.length+2),'Step '+(step+2)+' of '+(qs.length+2),'Almost there');
@@ -128,7 +129,7 @@ function ask(){screen='ask';updateEscape();intro.style.display='none';document.q
  if(Array.isArray(type))body=`<div class="opts">${type.map(o=>`<button class="opt" onclick="pick('${key}',this)"><span>${o}</span><span class="arrow">›</span></button>`).join('')}</div><div id="noneBox"></div><button class="chip" style="margin-top:8px;align-self:flex-start" onclick="noneOfThese('${key}')">None of these — type my answer</button>`;
  else body=`<${type==='textarea'?'textarea rows="4"':'input'} id="txt" placeholder="${esc(hint||'Type here')}" onkeydown="if(event.key==='Enter'&&'${type}'!=='textarea')pickText('${key}')"></${type==='textarea'?'textarea':'input'}><div class="error" id="err"></div><button class="primary" onclick="pickText('${key}')">Continue</button>`;
  stage.innerHTML=`<div class="q">${q}</div>${hint&&Array.isArray(type)?`<p class="hint">${hint}</p>`:''}${body}`;
- const t=document.getElementById('txt');if(t)setTimeout(()=>t.focus(),60);}
+ const t=document.getElementById('txt');if(t){if(answers[key])t.value=answers[key];setTimeout(()=>t.focus(),60)}}
 function noneOfThese(k){track('none_of_these',{key:k});document.getElementById('noneBox').innerHTML='<input id="noneTxt" placeholder="Type your answer in your own words" onkeydown="if(event.key===\'Enter\')pickNone(\''+k+'\')"><button class="primary" onclick="pickNone(\''+k+'\')">Continue</button>';document.getElementById('noneTxt').focus()}
 function pickNone(k){const v=document.getElementById('noneTxt').value.trim();if(!v)return;answers[k]=v;advance()}
 function advance(){if(editing){editing=false;return contact()}step++;ask()}
@@ -150,8 +151,12 @@ function contact(){screen='contact';updateEscape();intro.style.display='none';do
  <label for="contact" id="contactLabel">Phone or email</label><input id="contact" autocomplete="email" inputmode="email" placeholder="403-000-0000 or you@email.com">
  <label class="check"><input type="checkbox" id="consent"><span>Yes, Harmeet Singh (LPT Realty, Residential) may contact me about this request. This is not consent for ongoing marketing emails.</span></label>
  <div class="error" id="err"></div>
- <button class="primary send" onclick="finish()">Send to Harmeet</button><p class="small">Harmeet replies personally. No spam. No obligation.</p>`;}
-function editStep(i){track('summary_edit',{index:i});editing=true;step=i;ask()}
+ <button class="primary send" onclick="finish()">Send to Harmeet</button><p class="small">Harmeet replies personally. No spam. No obligation.</p>`;
+ const nm=document.getElementById('name'),ct=document.getElementById('contact'),cs=document.getElementById('consent');nm.value=contactDraft.name||'';ct.value=contactDraft.contact||'';cs.checked=!!contactDraft.consent;
+ [nm,ct].forEach(el=>el.addEventListener('input',saveContactDraft));cs.addEventListener('change',saveContactDraft);
+ document.querySelectorAll('#rtime .opt').forEach(x=>x.classList.toggle('selected',x.textContent.trim()===replyTime));
+ document.querySelectorAll('#pref .opt').forEach(x=>{if(x.textContent.trim()===preference)pref(x)});}
+function editStep(i){saveContactDraft();track('summary_edit',{index:i});editing=true;step=i;ask()}
 function rtime(b){replyTime=b.textContent.trim();document.querySelectorAll('#rtime .opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');track('reply_time')}
 function pref(b){preference=b.textContent.trim();document.querySelectorAll('#pref .opt').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');
  const c=document.getElementById('contact'),l=document.getElementById('contactLabel');
