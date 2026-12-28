@@ -76,7 +76,7 @@ label{font-weight:800;font-size:13px;color:#34413a}
 <div class="trust"><span>No spam</span><span>No obligation</span><span>Alberta residential</span></div>
 </div>
 <div class="progressWrap"><div class="progressTop"><span id="stepLabel">Start</span><span id="timeLabel">Tap one option</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
-<div class="ctx" id="ctx"></div><div id="stage"></div><div class="escape" id="escapeRow"><a class="talk" href="tel:+14036074157" onclick="track('talk_escape')">Talk to Harmeet · 403-607-4157</a><button class="typeOwn" type="button" onclick="typeOwn()">Type my own words</button><button class="backHome" type="button" onclick="backHome()">← Back to first page</button></div>
+<div class="ctx" id="ctx"></div><div id="stage"></div><div class="escape" id="escapeRow"><a class="talk" href="tel:+14036074157" onclick="track('talk_escape')">Talk to Harmeet · 403-607-4157</a><button class="typeOwn" type="button" onclick="typeOwn()">Type my own words</button><button class="backHome" id="backBtn" type="button" onclick="backStep()">← Back to first page</button></div>
 <p class="small">Automated assistant asks quick questions; Harmeet replies personally. General information only. No price, approval, tax, or sale guarantee. Harmeet replies personally, usually same business day.</p>
 </section></main>
 <script>
@@ -101,7 +101,7 @@ const flows={
   ['What would you like to ask Harmeet?','question','textarea','Please don’t send ID, tax, or bank documents.']]}
 };
 const HUBSPOT_PORTAL_ID='344030885';const HUBSPOT_FORM_GUID='020bc50f-5f92-4002-831f-46abfcaef373';/* public form GUID only; never put a private token here */
-let branch=null,step=0,answers={},preference='',replyTime='',editing=false;
+let branch=null,step=0,answers={},preference='',replyTime='',editing=false,screen='home';
 const params=new URLSearchParams(location.search);
 const CTX={calculator:'From the Alberta closing-cost calculator — ask about closing costs, GST, or cash to close.',buying:'From the Buying a home page.',selling:'From the Selling a home page.',newbuild:'From the New-build homes page — register before your first showhome visit.',firsthome:'From the First home page.'};
 let sourceContext=params.get('from')||'website-card';
@@ -110,9 +110,9 @@ function track(ev,extra){window.dataLayer=window.dataLayer||[];const d=Object.as
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),stepLabel=document.getElementById('stepLabel'),timeLabel=document.getElementById('timeLabel'),intro=document.getElementById('intro');
 function esc(s){return String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setProgress(pct,label,time){bar.style.width=pct+'%';stepLabel.textContent=label;timeLabel.textContent=time}
-function updateEscape(){const r=document.getElementById('escapeRow');if(r)r.classList.toggle('hasBack',!!branch)}
-function backHome(){track('back_home');home()}
-function home(){document.querySelector('.card').classList.remove('compact');branch=null;updateEscape();step=0;answers={};preference='';replyTime='';editing=false;intro.style.display='block';
+function updateEscape(){const r=document.getElementById('escapeRow'),b=document.getElementById('backBtn');if(r)r.classList.toggle('hasBack',!!branch);if(b)b.textContent=editing?'\u2190 Back to last page':(screen==='ask'&&step>0)||screen==='contact'?'\u2190 Back to previous':'\u2190 Back to first page'}
+function backStep(){track('back_step',{screen:screen});if(editing){editing=false;return contact()}if(screen==='contact'){step=flows[branch].qs.length-1;return ask()}if(screen==='ask'&&step>0){step--;return ask()}home()}
+function home(){document.querySelector('.card').classList.remove('compact');branch=null;screen='home';updateEscape();step=0;answers={};preference='';replyTime='';editing=false;intro.style.display='block';
  const cx=document.getElementById('ctx');const comm=params.get('community');
  if(comm){cx.textContent='Asking about '+comm+' — Harmeet will reply personally.';cx.style.display='block'}
  else if(CTX[params.get('from')]){cx.textContent=CTX[params.get('from')];cx.style.display='block'}
@@ -121,7 +121,7 @@ function home(){document.querySelector('.card').classList.remove('compact');bran
  Object.entries(flows).map(([k,v])=>`<button class="opt" onclick="start('${k}',this)"><span>${v.label}<small>${v.sub}</small></span><span class="arrow">›</span></button>`).join('')+'</div>';}
 function typeOwn(){track('type_escape');if(branch==='question'){const t=document.getElementById('txt');if(t)t.focus();return}start('question',document.querySelector('.opt')||document.body)}
 function start(k,btn){track('branch',{branch:k});document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');btn.classList.add('selected');branch=k;updateEscape();step=0;answers={goal:flows[k].label};setTimeout(ask,130)}
-function ask(){intro.style.display='none';document.querySelector('.card').classList.add('compact');const qs=flows[branch].qs;
+function ask(){screen='ask';updateEscape();intro.style.display='none';document.querySelector('.card').classList.add('compact');const qs=flows[branch].qs;
  if(step>=qs.length)return contact();
  setProgress(100*(step+1)/(qs.length+2),'Step '+(step+2)+' of '+(qs.length+2),'Almost there');
  const [q,key,type,hint]=qs[step];track('step_view',{key:key});let body='';
@@ -136,7 +136,7 @@ function pick(k,btn){document.querySelectorAll('.opt').forEach(x=>x.style.pointe
 function pickText(k){const v=document.getElementById('txt').value.trim();const e=document.getElementById('err');
  if(!v){e.textContent='Please type a short answer so Harmeet can reply properly.';e.style.display='block';return}
  answers[k]=v;track('answer',{key:k});advance()}
-function contact(){intro.style.display='none';document.querySelector('.card').classList.add('compact');setProgress(100*(flows[branch].qs.length+1)/(flows[branch].qs.length+2),'Step '+(flows[branch].qs.length+2)+' of '+(flows[branch].qs.length+2)+' · Last step','Where should Harmeet reply?');
+function contact(){screen='contact';updateEscape();intro.style.display='none';document.querySelector('.card').classList.add('compact');setProgress(100*(flows[branch].qs.length+1)/(flows[branch].qs.length+2),'Step '+(flows[branch].qs.length+2)+' of '+(flows[branch].qs.length+2)+' · Last step','Where should Harmeet reply?');
  const extra=branch==='selling'?'<div class="note">Every home is different, so we won’t guess a price from a message. Harmeet can learn about your home and explain pricing and next steps.</div>':
  branch==='newbuild'?'<div class="note"><b>Important:</b> talk to Harmeet before your first showhome visit so registration and representation are protected. Prices and GST vary by builder and home.</div>':'';
  stage.innerHTML=`<div class="q">Where should Harmeet reply?</div>${extra}
@@ -172,7 +172,7 @@ async function finish(){const n=document.getElementById('name').value.trim(),c=d
  try{const r=await fetch('https://api.hsforms.com/submissions/v3/integration/submit/'+HUBSPOT_PORTAL_ID+'/'+HUBSPOT_FORM_GUID,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields,context:{pageUri:location.href,pageName:document.title},legalConsentOptions:{consent:{consentToProcess:true,text:'Harmeet Singh (LPT Realty, Residential) may contact me about this request. This is not consent for ongoing marketing emails.'}}})});
   if(!r.ok)throw new Error('submit failed');track('send_success');
  }catch(err){track('send_failed');btn.disabled=false;btn.textContent='Send to Harmeet';e.innerHTML='Sorry, that did not send. Please try again, or call/text Harmeet at <a href="tel:+14036074157">403-607-4157</a>.';e.style.display='block';return}
- setProgress(100,'Done','Thank you');
+ screen='done';updateEscape();setProgress(100,'Done','Thank you');
  stage.innerHTML=`<div class="done"><div class="tick">✓</div><div class="q">Thank you, ${esc(n)}.</div><p class="msg">Harmeet will reply personally as soon as he can. If you need him sooner, call or text 403-607-4157.</p><a class="primary" href="tel:+14036074157">Call / text Harmeet</a></div>`;}
 document.addEventListener('focusin',ev=>{if(ev.target.matches('input,textarea'))setTimeout(()=>ev.target.scrollIntoView({block:'center',behavior:'smooth'}),280)});
 home();
