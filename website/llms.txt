@@ -8,7 +8,7 @@
 - Languages: English, Punjabi, Hindi
 - Services: residential buying, residential selling, first-time home buyer guidance, new-build builder-home guidance, Calgary-area community guidance
 - Full text: https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt
-- Last updated: 2026-12-26
+- Last updated: 2026-12-27
 
 ## Pages
 - [Home](https://harmeetsinghrealtor-commits.github.io/website/)
