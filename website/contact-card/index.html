@@ -40,6 +40,10 @@ label{font-weight:800;font-size:13px;color:#34413a}
 .escape a,.escape button{min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;padding:10px 8px;border-radius:15px;font-size:13.5px;line-height:1.25;font-weight:850;text-decoration:none;cursor:pointer}
 .escape .talk{background:linear-gradient(180deg,#256b52,#123f30);color:#fff;border:1px solid #123f30;box-shadow:0 8px 18px #174c3a33}
 .escape .typeOwn{background:#e7f2ea;color:#123f30;border:1.5px dashed #2e7d5f}
+.escape.hasBack{grid-template-columns:1.25fr 1fr 1fr}
+.escape .backHome{display:none;background:#ffffff;color:#123f30;border:1.5px solid #1f5c46}
+.escape.hasBack .backHome{display:flex}
+@media(max-width:480px){.escape.hasBack{grid-template-columns:1.2fr 1fr 1fr}.escape.hasBack a,.escape.hasBack button{font-size:12px;padding:8px 5px}}
 .ctx{display:none;background:#e3efe7;border:1px solid #b9d2c2;color:#174c3a;border-radius:12px;padding:8px 11px;font-size:13px;font-weight:750;margin-top:9px;flex:0 0 auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
 .chip{border:1px solid #b9d2c2;background:#fff;color:#26302a;border-radius:99px;padding:6px 10px;font-size:12.5px;font-weight:700;cursor:pointer}
@@ -72,7 +76,7 @@ label{font-weight:800;font-size:13px;color:#34413a}
 <div class="trust"><span>No spam</span><span>No obligation</span><span>Alberta residential</span></div>
 </div>
 <div class="progressWrap"><div class="progressTop"><span id="stepLabel">Start</span><span id="timeLabel">Tap one option</span></div><div class="progress"><div class="bar" id="bar"></div></div></div>
-<div class="ctx" id="ctx"></div><div id="stage"></div><div class="escape"><a class="talk" href="tel:+14036074157" onclick="track('talk_escape')">Talk to Harmeet · 403-607-4157</a><button class="typeOwn" type="button" onclick="typeOwn()">Type my own words</button></div>
+<div class="ctx" id="ctx"></div><div id="stage"></div><div class="escape" id="escapeRow"><a class="talk" href="tel:+14036074157" onclick="track('talk_escape')">Talk to Harmeet · 403-607-4157</a><button class="typeOwn" type="button" onclick="typeOwn()">Type my own words</button><button class="backHome" type="button" onclick="backHome()">← Back to first page</button></div>
 <p class="small">Automated assistant asks quick questions; Harmeet replies personally. General information only. No price, approval, tax, or sale guarantee. Harmeet replies personally, usually same business day.</p>
 </section></main>
 <script>
@@ -106,15 +110,17 @@ function track(ev,extra){window.dataLayer=window.dataLayer||[];const d=Object.as
 const stage=document.getElementById('stage'),bar=document.getElementById('bar'),stepLabel=document.getElementById('stepLabel'),timeLabel=document.getElementById('timeLabel'),intro=document.getElementById('intro');
 function esc(s){return String(s).replace(/[&<>\"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 function setProgress(pct,label,time){bar.style.width=pct+'%';stepLabel.textContent=label;timeLabel.textContent=time}
-function home(){document.querySelector('.card').classList.remove('compact');branch=null;step=0;answers={};preference='';replyTime='';editing=false;intro.style.display='block';
+function updateEscape(){const r=document.getElementById('escapeRow');if(r)r.classList.toggle('hasBack',!!branch)}
+function backHome(){track('back_home');home()}
+function home(){document.querySelector('.card').classList.remove('compact');branch=null;updateEscape();step=0;answers={};preference='';replyTime='';editing=false;intro.style.display='block';
  const cx=document.getElementById('ctx');const comm=params.get('community');
  if(comm){cx.textContent='Asking about '+comm+' — Harmeet will reply personally.';cx.style.display='block'}
  else if(CTX[params.get('from')]){cx.textContent=CTX[params.get('from')];cx.style.display='block'}
  track('start');setProgress(8,'Step 1 · Start','Tap one option');
  stage.innerHTML='<div class="q">How can Harmeet help?</div><p class="hint">Choose one. You stay in control — the next question appears right here.</p><div class="opts">'+
  Object.entries(flows).map(([k,v])=>`<button class="opt" onclick="start('${k}',this)"><span>${v.label}<small>${v.sub}</small></span><span class="arrow">›</span></button>`).join('')+'</div>';}
-function typeOwn(){track('type_escape');if(branch==='question')return;start('question',document.querySelector('.opt')||document.body)}
-function start(k,btn){track('branch',{branch:k});document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');btn.classList.add('selected');branch=k;step=0;answers={goal:flows[k].label};setTimeout(ask,130)}
+function typeOwn(){track('type_escape');if(branch==='question'){const t=document.getElementById('txt');if(t)t.focus();return}start('question',document.querySelector('.opt')||document.body)}
+function start(k,btn){track('branch',{branch:k});document.querySelectorAll('.opt').forEach(x=>x.style.pointerEvents='none');btn.classList.add('selected');branch=k;updateEscape();step=0;answers={goal:flows[k].label};setTimeout(ask,130)}
 function ask(){intro.style.display='none';document.querySelector('.card').classList.add('compact');const qs=flows[branch].qs;
  if(step>=qs.length)return contact();
  setProgress(100*(step+1)/(qs.length+2),'Step '+(step+2)+' of '+(qs.length+2),'Almost there');
