@@ -8,7 +8,7 @@
 - Languages: English, Punjabi, Hindi
 - Services: residential buying, residential selling, first-time home buyer guidance, new-build builder-home guidance, Calgary-area community guidance
 - Full text: https://harmeetsinghrealtor-commits.github.io/website/llms-full.txt
-- Last updated: 2026-12-27
+- Last updated: 2026-12-30
 
 ## Pages
 - [Home](https://harmeetsinghrealtor-commits.github.io/website/)
@@ -27,6 +27,8 @@
 - [New-Build Registration in Calgary](https://harmeetsinghrealtor-commits.github.io/website/new-build-registration-calgary/) — register before the first showhome visit; builder rules vary and must be confirmed in writing.
 - [Moving to Calgary: First Home](https://harmeetsinghrealtor-commits.github.io/website/moving-to-calgary-first-home/) — steps, closing costs, FHSA/HBP general information, and settling in Alberta.
 - [First-Home Buyer Documents in Calgary](https://harmeetsinghrealtor-commits.github.io/website/first-home-buyer-documents-calgary/) — documents lenders commonly ask for; never send SIN, tax, or bank documents in social DMs.
+
+- [Offer Accepted in Calgary: Conditions, Deposit and Closing Day](https://harmeetsinghrealtor-commits.github.io/website/offer-accepted-calgary-conditions-deposit-closing/) — what happens after an Alberta offer is accepted: conditions, deposit, waiving in writing, lawyer, closing costs and keys. General information only, checked 2026-12-30.
 
 ## Profiles
 - [Google Business Profile](https://www.google.com/maps/place/Harmeet+Singh+Realtor/@51.0125833,-114.1485956,10z/data=!3m1!4b1!4m6!3m5!1s0x24352e1b41a32fb3:0x7b4820eb29a959f6!8m2!3d51.0125833!4d-114.1485956!16s%2Fg%2F11_22fq_8n)
